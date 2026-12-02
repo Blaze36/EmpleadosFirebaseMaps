@@ -23,7 +23,7 @@ Aplicación Android en **Java** para registrar empleados en **Firebase Realtime 
 1. Clona el repositorio y ábrelo en Android Studio.
 2. Crea/edita `local.properties` (no se versiona) y agrega:
    ```properties
-   MAPS_API_KEY=TU_CLAVE_AQUI
+  MAPS_API_KEY=AIzaSyApyF2iE2Ma5oiFUuBrILKSEs7Orx4xUGk
    ```
 3. Coloca tu `google-services.json` en `app/`.
 4. En Firebase Realtime Database:
