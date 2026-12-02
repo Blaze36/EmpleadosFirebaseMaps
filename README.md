@@ -1,34 +1,49 @@
-# EmpleadosFirebase · Tarea 3.2 + Tarea 3.3 (Módulo 013: Google Maps y Ubicación)
+# Empleados Firebase + Google Maps (Módulo 013)
 
-CRUD de empleados con **Java**, **Android Studio**, **Firebase Realtime Database**, **Google Maps SDK for Android**, **`secrets-gradle-plugin`** y **`FusedLocationProviderClient`**.
+Aplicación Android en **Java** para registrar empleados en **Firebase Realtime Database** y visualizar su ubicación en **Google Maps**.
 
----
+## Funcionalidades
 
-## Requerimientos del Módulo 013 Implementados
+- **CRUD de empleados** conectado a Firebase Realtime Database.
+- **Google Maps SDK for Android** integrado con `secrets-gradle-plugin` (`MAPS_API_KEY` en `local.properties`, no se sube a GitHub).
+- **Ubicación con FusedLocationProviderClient**:
+  - Solicita `ACCESS_FINE_LOCATION` y `ACCESS_COARSE_LOCATION` solo al tocar el botón de ubicación.
+  - Explica el uso del permiso antes de solicitarlo.
+  - Funciona si se niega el permiso, se usa ubicación aproximada o el GPS está apagado (permite elegir en mapa o ingresar coordenadas).
+  - Detiene actualizaciones en `onPause()` para cuidar batería.
+- **Registro con coordenadas**: al guardar, se envían `latitud` y `longitud` (latitud primero, longitud después).
+- **Validación en Realtime Database**: `database.rules.json` valida latitud `-90..90` y longitud `-180..180`.
+- **Mapa de empleados**:
+  - Un marcador por empleado (título: nombre, snippet: puesto).
+  - Al tocar el InfoWindow se abre la ficha del empleado.
+  - Botón para centrar en la ubicación actual y mostrar distancia al empleado seleccionado.
 
-1. **Maps SDK y clave de API (`secrets-gradle-plugin`)**
-   - El plugin `com.google.android.libraries.mapsplatform.secrets-gradle-plugin` lee `MAPS_API_KEY` desde `local.properties` (ignorado en `.gitignore` para que la clave nunca aparezca en GitHub) y usa `local.defaults.properties` como respaldo.
-   - `AndroidManifest.xml` inyecta `<meta-data android:name="com.google.android.geo.API_KEY" android:value="${MAPS_API_KEY}" />`.
-   - **Restricción de la clave en Google Cloud**:
-     - **Paquete**: `com.example.empleados`
-     - **Huella SHA-1**: `B2:6B:9B:56:1C:67:AE:15:6F:A1:CA:19:B4:84:8A:27:BE:92:35:7E`
-     - **API restringida**: `Maps SDK for Android`
+## Configuración rápida
 
-2. **Ubicación (`FusedLocationProviderClient`), permisos, privacidad y batería**
-   - Solicita `ACCESS_FINE_LOCATION` y `ACCESS_COARSE_LOCATION` **únicamente al tocar el botón** «Obtener ubicación actual (GPS)» (no al abrir la app), mostrando antes un diálogo que explica para qué se utiliza.
-   - Funciona correctamente si el usuario **niega el permiso**, elige **ubicación aproximada (`ACCESS_COARSE_LOCATION`)** o tiene el **GPS apagado** (`SettingsClient` / `ResolvableApiException`), permitiendo también elegir el punto en el mapa o ingresar las coordenadas.
-   - Detiene las solicitudes de ubicación en `onPause()` para ahorrar batería.
+1. Clona el repositorio y ábrelo en Android Studio.
+2. Crea/edita `local.properties` (no se versiona) y agrega:
+   ```properties
+   MAPS_API_KEY=TU_CLAVE_AQUI
+   ```
+3. Coloca tu `google-services.json` en `app/`.
+4. En Firebase Realtime Database:
+   - Publica las reglas de `database.rules.json`.
+   - Importa `datos_ejemplo_realtime_database.json` si deseas datos de prueba.
+5. Ejecuta la app en un emulador/dispositivo con Google Play Services.
 
-3. **Registro con ubicación y Reglas de Firebase Realtime Database**
-   - Al crear o editar un empleado (`Empleado.java` y `EmpleadoRepository.java`), guarda en su nodo de Realtime Database **primero la `latitud`** y **después la `longitud`**.
-   - El archivo `database.rules.json` incluye la validación de que `latitud` esté entre `-90` y `90` y `longitud` entre `-180` y `180`.
+## Archivos importantes
 
-4. **Mapa de empleados (`MapaEmpleadosActivity` y `EmpleadoDetalleActivity`)**
-   - Muestra un marcador por empleado (**título**: nombre completo; **descripción**: puesto).
-   - Al tocar la ventana de información (`InfoWindow`) del marcador se abre la **ficha del empleado** (`EmpleadoDetalleActivity`).
-   - Incluye el botón **«Mi ubicación y distancia al empleado»** para centrar el mapa en la ubicación actual y calcular la distancia con `Location.distanceBetween()`.
+- `app/src/main/java/com/example/empleados/EmpleadoFormActivity.java` – formulario, permisos y captura de ubicación.
+- `app/src/main/java/com/example/empleados/MapaEmpleadosActivity.java` – mapa, marcadores y distancia.
+- `app/src/main/java/com/example/empleados/EmpleadoDetalleActivity.java` – ficha del empleado.
+- `database.rules.json` – reglas de validación para RTDB.
+- `datos_ejemplo_realtime_database.json` – datos de ejemplo con lat/lng.
 
----
+## Evidencias
 
-## Video de Evidencia (Tarea 3.2)
-https://drive.google.com/file/d/1ME37DX8Esm4ssmdRVTVpd752EO2EQv8Z/view?usp=sharing
+- Captura de restricción de clave / evidencias: `evidencias/Evidencias.png`
+- Video Tarea 3.2: https://drive.google.com/file/d/1ME37DX8Esm4ssmdRVTVpd752EO2EQv8Z/view?usp=sharing
+
+## Nota
+
+La clave de Google Maps **no está incluida** en el repositorio. Debe configurarse localmente en `local.properties`.
