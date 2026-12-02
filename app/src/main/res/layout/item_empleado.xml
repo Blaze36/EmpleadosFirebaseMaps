@@ -34,6 +34,14 @@
             android:layout_height="wrap_content"
             android:textAppearance="?attr/textAppearanceBodySmall" />
 
+        <TextView
+            android:id="@+id/tvCoordenadas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="monospace"
+            android:textAppearance="?attr/textAppearanceBodySmall" />
+
     </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>

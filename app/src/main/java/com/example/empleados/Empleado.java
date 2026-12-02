@@ -1,7 +1,7 @@
 package com.example.empleados;
 
 import java.io.Serializable;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class Empleado implements Serializable {
@@ -15,12 +15,15 @@ public class Empleado implements Serializable {
     private String telefono;
     private double salario;
     private String fechaIngreso;
+    private double latitud;
+    private double longitud;
 
     public Empleado() {
     }
 
     public Empleado(String nombre, String apellido, String puesto, String departamento,
-                    String correo, String telefono, double salario, String fechaIngreso) {
+                    String correo, String telefono, double salario, String fechaIngreso,
+                    double latitud, double longitud) {
         this.nombre = nombre;
         this.apellido = apellido;
         this.puesto = puesto;
@@ -29,6 +32,8 @@ public class Empleado implements Serializable {
         this.telefono = telefono;
         this.salario = salario;
         this.fechaIngreso = fechaIngreso;
+        this.latitud = latitud;
+        this.longitud = longitud;
     }
 
     public String nombreCompleto() {
@@ -37,8 +42,12 @@ public class Empleado implements Serializable {
         return (nombreTexto + " " + apellidoTexto).trim();
     }
 
+    /**
+     * Convierte el empleado a un mapa ordenado para Realtime Database,
+     * guardando primero la latitud (-90 a 90) y después la longitud (-180 a 180).
+     */
     public Map<String, Object> toMap() {
-        Map<String, Object> campos = new HashMap<>();
+        Map<String, Object> campos = new LinkedHashMap<>();
         campos.put("id", id);
         campos.put("nombre", nombre);
         campos.put("apellido", apellido);
@@ -48,7 +57,16 @@ public class Empleado implements Serializable {
         campos.put("telefono", telefono);
         campos.put("salario", salario);
         campos.put("fechaIngreso", fechaIngreso);
+        // Requerimiento 3: primero la latitud, después la longitud
+        campos.put("latitud", latitud);
+        campos.put("longitud", longitud);
         return campos;
+    }
+
+    public static boolean coordenadasValidas(double lat, double lng) {
+        return !Double.isNaN(lat) && !Double.isNaN(lng)
+                && lat >= -90.0 && lat <= 90.0
+                && lng >= -180.0 && lng <= 180.0;
     }
 
     public String getId() {
@@ -121,5 +139,21 @@ public class Empleado implements Serializable {
 
     public void setFechaIngreso(String fechaIngreso) {
         this.fechaIngreso = fechaIngreso;
+    }
+
+    public double getLatitud() {
+        return latitud;
+    }
+
+    public void setLatitud(double latitud) {
+        this.latitud = latitud;
+    }
+
+    public double getLongitud() {
+        return longitud;
+    }
+
+    public void setLongitud(double longitud) {
+        this.longitud = longitud;
     }
 }

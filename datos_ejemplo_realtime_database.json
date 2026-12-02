@@ -1,0 +1,43 @@
+{
+  "empleados": {
+    "emp_sps_01": {
+      "id": "emp_sps_01",
+      "nombre": "Ana Gabriela",
+      "apellido": "Molina",
+      "puesto": "Gerente de Sucursal",
+      "departamento": "Sucursal Centro SPS",
+      "correo": "ana.molina@empresa.com",
+      "telefono": "99881122",
+      "salario": 28500,
+      "fechaIngreso": "2025-02-15",
+      "latitud": 15.50417,
+      "longitud": -88.025
+    },
+    "emp_sps_02": {
+      "id": "emp_sps_02",
+      "nombre": "Carlos Roberto",
+      "apellido": "Pineda",
+      "puesto": "Analista de Sistemas",
+      "departamento": "Sucursal Circunvalación",
+      "correo": "carlos.pineda@empresa.com",
+      "telefono": "98765432",
+      "salario": 24000,
+      "fechaIngreso": "2025-06-10",
+      "latitud": 15.50892,
+      "longitud": -88.03641
+    },
+    "emp_sps_03": {
+      "id": "emp_sps_03",
+      "nombre": "María Fernanda",
+      "apellido": "Reyes",
+      "puesto": "Coordinadora de RRHH",
+      "departamento": "Sucursal Norte SPS",
+      "correo": "maria.reyes@empresa.com",
+      "telefono": "97113344",
+      "salario": 22000,
+      "fechaIngreso": "2026-01-20",
+      "latitud": 15.53264,
+      "longitud": -88.01583
+    }
+  }
+}

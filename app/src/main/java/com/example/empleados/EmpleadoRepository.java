@@ -82,7 +82,8 @@ public class EmpleadoRepository {
     public void crear(Empleado empleado, OnOperacionListener listener) {
         DatabaseReference nuevoRef = empleadosRef.push();
         empleado.setId(nuevoRef.getKey());
-        nuevoRef.setValue(empleado, (error, ref) -> notificar(error, listener));
+        // Usa toMap() (LinkedHashMap) para guardar primero la latitud y después la longitud
+        nuevoRef.setValue(empleado.toMap(), (error, ref) -> notificar(error, listener));
     }
 
     public void actualizar(Empleado empleado, OnOperacionListener listener) {

@@ -46,6 +46,8 @@ public class MainActivity extends AppCompatActivity {
         rvEmpleados.setAdapter(adapter);
 
         findViewById(R.id.fabAgregar).setOnClickListener(v -> abrirFormulario(null));
+        findViewById(R.id.btnAbrirMapa).setOnClickListener(v ->
+                startActivity(new Intent(this, MapaEmpleadosActivity.class)));
 
         etBuscar.addTextChangedListener(new TextWatcher() {
             @Override

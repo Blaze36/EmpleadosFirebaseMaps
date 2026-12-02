@@ -1,0 +1,47 @@
+{
+  "rules": {
+    "empleados": {
+      ".read": true,
+      "$empleadoId": {
+        ".write": true,
+        ".validate": "newData.hasChildren(['nombre', 'apellido', 'puesto', 'departamento', 'correo', 'telefono', 'salario', 'fechaIngreso', 'latitud', 'longitud'])",
+        "id": {
+          ".validate": "newData.isString()"
+        },
+        "nombre": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+        },
+        "apellido": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+        },
+        "puesto": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+        },
+        "departamento": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+        },
+        "correo": {
+          ".validate": "newData.isString() && newData.val().matches(/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/)"
+        },
+        "telefono": {
+          ".validate": "newData.isString() && newData.val().matches(/^\\+?[0-9]{8,15}$/)"
+        },
+        "salario": {
+          ".validate": "newData.isNumber() && newData.val() > 0"
+        },
+        "fechaIngreso": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+        },
+        "latitud": {
+          ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+        },
+        "longitud": {
+          ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class EmpleadoAdapter extends RecyclerView.Adapter<EmpleadoAdapter.ViewHolder> {
 
@@ -45,6 +46,10 @@ public class EmpleadoAdapter extends RecyclerView.Adapter<EmpleadoAdapter.ViewHo
                 texto(empleado.getPuesto()), texto(empleado.getDepartamento())));
         holder.tvContacto.setText(holder.itemView.getContext().getString(R.string.formato_contacto,
                 texto(empleado.getCorreo()), texto(empleado.getTelefono())));
+        if (holder.tvCoordenadas != null) {
+            holder.tvCoordenadas.setText(String.format(Locale.US,
+                    "Lat: %.5f · Lng: %.5f", empleado.getLatitud(), empleado.getLongitud()));
+        }
         holder.itemView.setOnClickListener(v -> listener.onEmpleadoClick(empleado));
     }
 
@@ -61,12 +66,14 @@ public class EmpleadoAdapter extends RecyclerView.Adapter<EmpleadoAdapter.ViewHo
         final TextView tvNombre;
         final TextView tvPuesto;
         final TextView tvContacto;
+        final TextView tvCoordenadas;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
             tvNombre = itemView.findViewById(R.id.tvNombre);
             tvPuesto = itemView.findViewById(R.id.tvPuesto);
             tvContacto = itemView.findViewById(R.id.tvContacto);
+            tvCoordenadas = itemView.findViewById(R.id.tvCoordenadas);
         }
     }
 }
